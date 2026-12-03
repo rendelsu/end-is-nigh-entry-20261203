@@ -1,13 +1,9 @@
-// The End Is Nigh: writes the doomsday prediction to /output/entry.txt.
-import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, writeFileSync } from 'node:fs';
 
 process.umask(0o022);
+mkdirSync('/output', { recursive: true, mode: 0o755 });
 
-const outputDirectory = "/output";
-const outputPath = outputDirectory + "/entry.txt";
-const entryText =
-  "The world ends on 29 February 2028: the extra day was a loan, and this time the universe collects the whole calendar as interest.";
+const text = 'The world ends on 29 February 2028: the extra day was a loan, and this time the universe collects the whole calendar as interest.';
 
-mkdirSync(outputDirectory, { recursive: true, mode: 0o755 });
-writeFileSync(outputPath, entryText + "\n", { mode: 0o644 });
-chmodSync(outputPath, 0o644);
+writeFileSync('/output/entry.txt', text, { encoding: 'utf8', mode: 0o644 });
+chmodSync('/output/entry.txt', 0o644);

@@ -1,3 +1,4 @@
+// The End Is Nigh: writes the doomsday prediction to /output/entry.txt.
 import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
 
 process.umask(0o022);
